@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-dina}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dina}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Wajib diisi}
       POSTGRES_DB: ${POSTGRES_DB:-dinacatering}
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -23,13 +23,13 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-dina}:${POSTGRES_PASSWORD:-dina}@postgres:5432/${POSTGRES_DB:-dinacatering}?sslmode=disable
+      DATABASE_URL: postgres://${POSTGRES_USER:-dina}:${POSTGRES_PASSWORD:?Wajib diisi}@postgres:5432/${POSTGRES_DB:-dinacatering}?sslmode=disable
       PORT: "8080"
-      SESSION_SECRET: ${SESSION_SECRET:-ganti-secret-ini-sebelum-dipakai-produksi}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      SESSION_SECRET: ${SESSION_SECRET:?Wajib diisi}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Wajib diisi}
       SEED_ON_BOOT: ${SEED_ON_BOOT:-true}
     ports:
-      - "${PORT:-8080}:8080"
+      - "127.0.0.1:${PORT:-8080}:8080"
 
 volumes:
   pgdata:

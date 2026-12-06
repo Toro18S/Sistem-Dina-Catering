@@ -60,7 +60,7 @@ Buka **http://localhost:8080**.
 
 | Akun | Password |
 |------|----------|
-| `admin` | `admin123` |
+| `admin` | Sesuai ADMIN_PASSWORD pada file .env |
 
 Database, migrasi, dan data awal (seed) dibuat otomatis saat container pertama kali
 dibangun. Menghapus volume `pgdata` akan mengembalikan database ke kondisi awal.
@@ -81,7 +81,7 @@ go run ./cmd/server
 Butuh PostgreSQL yang sudah berjalan. Set variabel lingkungan:
 
 ```bash
-export DATABASE_URL="postgres://dina:dina@localhost:5432/dinacatering?sslmode=disable"
+export DATABASE_URL="postgres://USERNAME:PASSWORD@localhost:5432/dinacatering?sslmode=disable"
 export SESSION_SECRET="secret-minimal-untuk-pengembangan"
 export PORT=8080
 ```
@@ -465,7 +465,8 @@ Hal-hal yang tidak sepenuhnya ditentukan oleh spesifikasi, dan pilihan yang dipa
   dengan kalender toko.
 * `SESSION_SECRET` **wajib** diisi (aplikasi menolak start bila kosong). Untuk
   pemakaian nyata, ganti nilai bawaan di `.env`.
-* Password admin di-seed dari `ADMIN_PASSWORD` (default `admin123`) dan di-hash dengan
+* Password admin diambil dari variabel environment
+  `ADMIN_PASSWORD` dan di-hash menggunakan bcrypt saat runtime.
   bcrypt **saat runtime** — tidak ada hash yang ditulis di dalam kode.
 
 

@@ -48,9 +48,10 @@ step "2. Halaman login terbuka"
 code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/login")
 [ "$code" = "200" ] && ok "GET /login = 200" || bad "GET /login = $code"
 
-step "3. Login admin/admin123"
+step "3. Login admin"
 code=$(curl -s -c "$COOKIE_JAR" -o /dev/null -w '%{http_code}' \
-  -d "username=admin&password=admin123" "$BASE/login")
+  --data-urlencode "username=admin" \
+  --data-urlencode "password=${ADMIN_PASSWORD}" "$BASE/login")
 is_redirect "$code" && ok "POST /login = $code" || bad "POST /login = $code"
 [ -s "$COOKIE_JAR" ] && ok "cookie session tersimpan" || bad "tidak ada cookie session"
 

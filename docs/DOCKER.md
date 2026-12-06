@@ -67,7 +67,7 @@ cd Dina-Catering-Project-SIM
 docker compose up --build
 ```
 
-Lalu buka **http://localhost:8080** dan masuk dengan `admin` / `admin123`.
+Login dengan username admin dan password sesuai file .env.
 
 Yang terjadi di balik layar:
 
@@ -183,7 +183,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-dina}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dina}
+      PPOSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Wajib diisi}
       POSTGRES_DB: ${POSTGRES_DB:-dinacatering}
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -213,10 +213,10 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://${POSTGRES_USER:-dina}:${POSTGRES_PASSWORD:-dina}@postgres:5432/${POSTGRES_DB:-dinacatering}?sslmode=disable
+      DATABASE_URL: postgres://${POSTGRES_USER:-dina}:${POSTGRES_PASSWORD:?Wajib diisi}@postgres:5432/${POSTGRES_DB:-dinacatering}?sslmode=disable
       PORT: "8080"
-      SESSION_SECRET: ${SESSION_SECRET:-ganti-secret-ini-sebelum-dipakai-produksi}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      SESSION_SECRET: ${SESSION_SECRET:?Wajib diisi}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Wajib diisi}
       SEED_ON_BOOT: ${SEED_ON_BOOT:-true}
     ports:
       - "${PORT:-8080}:8080"
@@ -251,17 +251,7 @@ Salin dari `.env.example`:
 cp .env.example .env
 ```
 
-Isinya:
 
-```ini
-POSTGRES_USER=dina
-POSTGRES_PASSWORD=dina
-POSTGRES_DB=dinacatering
-SESSION_SECRET=ganti-secret-ini-sebelum-dipakai-produksi
-ADMIN_PASSWORD=admin123
-SEED_ON_BOOT=true
-PORT=8080
-DATABASE_URL=postgres://dina:dina@localhost:5432/dinacatering?sslmode=disable
 ```
 
 `.env` **tidak pernah** ikut ter-commit ke Git (sudah masuk `.gitignore`),
